@@ -73,6 +73,7 @@ extract file =
         (lineNo, specLine) : afterSpec <- pure $ skipToSnippet fileLines
         spec <- Text.stripPrefix "```" specLine
         let (snippet, rest) = break (isCodeMarker . snd) afterSpec
+        -- the first line of the 'rest' must be a closing code marker
         pure $ (lineNo, spec, map snd snippet) : splitSnippets (take 1 rest)
       where
         skipToSnippet = dropWhile $ not . isCodeMarker . snd
